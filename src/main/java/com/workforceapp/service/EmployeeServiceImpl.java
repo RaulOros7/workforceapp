@@ -2,6 +2,7 @@ package com.workforceapp.service;
 
 import com.workforceapp.dto.EmployeeRequestDTO;
 import com.workforceapp.dto.EmployeeResponseDTO;
+import com.workforceapp.exception.EmployeeNotFoundException;
 import com.workforceapp.mapper.EmployeeMapper;
 import com.workforceapp.model.Employee;
 import com.workforceapp.repository.EmployeeRepository;
@@ -37,10 +38,11 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Override
     public EmployeeResponseDTO getEmployeeById(Long id) {
         Employee employee = employeeRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Employee not found"));
+                .orElseThrow(() -> new EmployeeNotFoundException(id));
 
         return employeeMapper.toDTO(employee);
     }
+
 
     @Override
     public EmployeeResponseDTO updateEmployee(Long id, EmployeeRequestDTO dto) {
@@ -50,7 +52,6 @@ public class EmployeeServiceImpl implements EmployeeService {
         // MapStruct face update elegant (MAPSTRUCT MERGE)
         employee.setFullName(dto.getFullName());
         employee.setEmail(dto.getEmail());
-        employee.setRole(dto.getRole());
 
         employeeRepository.save(employee);
 

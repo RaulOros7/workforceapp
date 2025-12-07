@@ -20,6 +20,5 @@ public class Employee {
     private String fullName;
     @Column(unique = true) // email-ul trebuie sa fie unic
     private String email;
-    private String role;
     private boolean active = true; // in caz ca angajatul este activ va fi true
 }
